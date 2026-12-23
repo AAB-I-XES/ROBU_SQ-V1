@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  sim-and-brain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements-dev.txt
+      - name: Build firmware logic for PC and run closed-loop tests
+        run: make test
+  firmware-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install platformio
+      - name: Compile for ESP32-S3 (native USB and UART variants)
+        run: |
+          pio run -d firmware/esp32_brain -e usb
+          pio run -d firmware/esp32_brain -e uart

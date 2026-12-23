@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# build outputs
+firmware/host_test/host_brain
+firmware/esp32_brain/.pio/
+.pio/
+.vscode/
+.idea/
+.DS_Store
