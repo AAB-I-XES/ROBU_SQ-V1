@@ -19,7 +19,7 @@ The big red e-stop must cut MOTOR POWER itself. The GPIO7 switch is only an extr
 
 ## Check the mechanics first
 - The code assumes each knee motor turns the knee 1:1. The CAD has a parallel link: if your knee motor drives
-  the knee through a linkage, you need a conversion in `hw.h` before enabling torque.
+  the knee through a linkage, you need a conversion in `mit_motor.h` before enabling torque.
 - Balance gains (`esp32_brain/brain.h`) were tuned for the simulated masses and dimensions. Re-tune for yours.
 
 ## Bring-up, in order
